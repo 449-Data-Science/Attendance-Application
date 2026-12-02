@@ -27,7 +27,6 @@ server <- function(input, output, session) {
     
     # ---- Tables ----------------------------------------------------------------
     output$leadershipTable <- renderTable({
-        req(login())
         selected <- c("UL", "STL")
         process_summary(filtered_data(), selected) |>
             ungroup() |>
