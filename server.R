@@ -26,6 +26,19 @@ server <- function(input, output, session) {
     })
     
     # ---- Tables ----------------------------------------------------------------
+    output$leadershipTable <- renderTable({
+        req(login())
+        selected <- c("UL", "STL")
+        process_summary(filtered_data(), selected) |>
+            ungroup() |>
+            transmute(
+                Rank = row_number(),
+                Student = student_ID,
+                `Total Hours` = round(total, 2),
+                `Time (hh:mm)` = total_string
+            )
+    }, striped = TRUE, hover = TRUE, spacing = "m", width = "100%")
+    
     output$attendanceTable <- renderTable({ 
         filtered_data()
     }, striped = TRUE, hover = TRUE, spacing = "m", width = "100%")

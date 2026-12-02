@@ -81,6 +81,14 @@ ui <- navbarPage(
                     card_body(plotOutput("group_average_graph", height = "380px"))
                 )
             )
+        ),
+        card(
+            class = "graph-card table-card",
+            card_header("Leadership Times"),
+            card_body(
+                fillable = FALSE,
+                div(class = "table-scroll", tableOutput("leadershipTable"))
+            )
         )
     ),
 
