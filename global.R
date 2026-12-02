@@ -17,6 +17,9 @@ source("helpers/helper_functions.R")
 source("helpers/graphs_and_stats.R")
 source("helpers/presentation_helpers.R")
 source("helpers/hidden_tabs.R")
+source("helpers/signin_helpers.R")
+source("helpers/signin_ui.R")
+source("helpers/signin_server.R")
 
 json_string <- Sys.getenv("GOOGLE_SHEETS_JSON")
 password <- Sys.getenv("login_password")
@@ -43,6 +46,21 @@ roster <- paste0(
     "1cQPqLKTmtBAAgO2a9rRsg2CzREHCtUEYSv8P23XHAwE/",
     "edit?gid=794401063#gid=794401063"
 )
+
+SIGNIN_SHEET <- paste0(
+    "https://docs.google.com/spreadsheets/d/", 
+    "120lLjkXjAhgakZCnRS-Yh4_acUSLYmGkMGG4IPaaUsk", 
+    "/edit?usp=sharing"
+)
+
+SIGNIN_LOCATION <- list(
+    lat = 38.977632487276466, 
+    lon = -77.17500457633349, 
+    radius_m = 150
+)
+
+SIGNIN_RECENT_N <- 5
+# ------------------------------------------------------------------------------
 
 raw <- read_sheet(database)
 roster <- read_sheet(roster, sheet = 2) |>

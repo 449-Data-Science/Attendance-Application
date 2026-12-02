@@ -4,6 +4,9 @@ server <- function(input, output, session) {
     tabs_shown <- reactiveVal(FALSE)
     login_fails <- reactiveVal(0L)
     
+    # NEW: location-gated sign-in panel (see helpers/signin_server.R)
+    #signin_server(input, output, session, login)
+    
     # Dataframes
     summary <- reactiveVal(process_summary(data, NULL))
     
