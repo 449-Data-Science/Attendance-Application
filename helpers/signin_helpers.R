@@ -162,7 +162,7 @@ cell_to_status <- function(x) {
     if (is.na(v)) return(NA)
     if (is.logical(v)) return(v)
     s <- toupper(trimws(as.character(v)))
-    if (identical(s, "TRUE")) TRUE else if (identical(s, "FALSE")) FALSE else NA
+    if (identical(s, "Entering")) TRUE else if (identical(s, "Exiting")) FALSE else NA
 }
 
 # `values` = rows A1:D of the sheet as the API returns them (row 1 = header).

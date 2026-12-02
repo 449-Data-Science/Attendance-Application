@@ -16,13 +16,13 @@ ui <- navbarPage(
         tags$link(rel = "stylesheet", type = "text/css", href = "assets/styles.css"),
         tags$link(rel = "stylesheet", type = "text/css", href = "assets/signin.css"),   # NEW
         tags$head(tags$script(src = "assets/script.js", type = "text/javascript")),
-        #tags$head(tags$script(src = "assets/signin.js", type = "text/javascript"))      # NEW
+        tags$head(tags$script(src = "assets/signin.js", type = "text/javascript"))      # NEW
     ),
 
     # ---- FRONT PAGE ----------------------------------------------------------
     tabPanel(
         title = "Front Page",
-        #uiOutput("signin_location_note"),   # NEW: only shown if location is blocked
+        uiOutput("signin_location_note"),   # NEW: only shown if location is blocked
         div(
             class = "page-heading",
             span(class = "eyebrow", "Team overview"),

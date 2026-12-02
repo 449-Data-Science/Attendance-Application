@@ -14,7 +14,7 @@ signin_server <- function(input, output, session, login) {
     # ---- Location --------------------------------------------------------------
     loc <- reactive(location_state(input$geo))
     
-    admin_bypass <- reactive(isTRUE(login()))
+    admin_bypass <- reactive(FALSE) #reactive(isTRUE(login()))
     can_sign_in  <- reactive(admin_bypass() || identical(loc()$state, "inside"))
     
     # Tell people why the panel isn't there when it's a fixable problem.
