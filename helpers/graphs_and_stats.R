@@ -4,15 +4,33 @@ date_bounds <- function(raw) {
 }
 
 member_graph <- function(raw, selected_id) {
-    data <- raw |>
+    meeting_days <- raw |>
+        distinct(date) |>
+        arrange(date)
+    
+    attended <- raw |>
         filter(student_ID %in% selected_id) |>
         mutate(student_ID = factor(student_ID))
     
-    ggplot(data, aes(x = date, y = time_spent, color = student_ID)) +
-        geom_line() +
-        geom_point() +
-        theme_bw() +
-        theme(legend.position = "bottom")
+    data <- meeting_days |>
+        left_join(attended, by = "date") |>
+        mutate(
+            time_spent = replace_na(time_spent, 0),
+            date = factor(date, levels = meeting_days$date)
+        )
+    
+    month_breaks <- meeting_days |>
+        group_by(month = format(as.Date(date), "%Y-%m")) |>
+        summarise(date = min(date), .groups = "drop") |>
+        pull(date)
+    
+    ggplot(data, aes(x = date, y = time_spent)) +
+        geom_col(fill = "#a7000a") +
+        scale_x_discrete(
+            breaks = month_breaks,
+            labels = \(x) format(as.Date(x), "%b %Y")) +
+        labs(x = "Month", y = "Hours") +
+        theme_bw()
 }
 
 find_total_hours <- function(data) {

@@ -27,7 +27,7 @@ server <- function(input, output, session) {
     
     # ---- Tables ----------------------------------------------------------------
     output$leadershipTable <- renderTable({
-        selected <- c("UL", "STL")
+        selected <- c("UL")
         process_summary(filtered_data(), selected) |>
             ungroup() |>
             transmute(
@@ -63,7 +63,7 @@ server <- function(input, output, session) {
         member_graph(data, input$selected_id) |>
             polish_plot() +
             scale_color_manual(values = rep_len(brand_palette, 100)) +
-            guides(x = guide_axis(angle = 45, check.overlap = TRUE))
+            guides(x = guide_axis(angle = 45, check.overlap = TRUE)) 
     })
     
     output$cumulative_graph <- renderPlot({
